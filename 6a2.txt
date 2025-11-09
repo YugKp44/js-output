@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Remove Item from Array Using For Loop</title>
+</head>
+<body>
+  <h2>Experiment 6a: Remove Specific Item from Array (For Loop)</h2>
+
+  <!-- Input Form -->
+  <form id="arrayForm">
+    <label for="arrayInput">Enter array elements (comma separated):</label><br>
+    <input type="text" id="arrayInput" placeholder="e.g., 1,2,3,4,5" required><br><br>
+
+    <label for="removeNumber">Enter number to remove:</label><br>
+    <input type="number" id="removeNumber" required><br><br>
+
+    <button type="submit">Remove Item</button>
+  </form>
+
+  <!-- Output Section -->
+  <p id="output"></p>
+
+  <script>
+    function removeItemFromArray(array, n) {
+      const newArray = [];
+      for (let i = 0; i < array.length; i++) {
+        if (array[i] !== n) {
+          newArray.push(array[i]);
+        }
+      }
+      return newArray;
+    }
+
+    document.getElementById("arrayForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // stop page reload
+
+      // get user input
+      const arrayStr = document.getElementById("arrayInput").value;
+      const removeNum = parseInt(document.getElementById("removeNumber").value);
+
+      // convert string to array of numbers
+      const array = arrayStr.split(',').map(num => parseInt(num.trim()));
+
+      // remove item
+      const newArray = removeItemFromArray(array, removeNum);
+
+      // display output
+      document.getElementById("output").innerHTML = 
+        "Updated Array: [" + newArray.join(", ") + "]";
+    });
+  </script>
+</body>
+</html>

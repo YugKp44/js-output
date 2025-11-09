@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Reverse String</title>
+</head>
+<body>
+  <h2>Reverse a String</h2>
+  
+  <!-- Input Form -->
+  <form id="stringForm">
+    <label for="userString">Enter a string:</label>
+    <input type="text" id="userString" required>
+    <button type="submit">Reverse</button>
+  </form>
+  
+  <!-- Output Section -->
+  <p id="output"></p>
+
+  <script>
+    function reverseString(str) {
+      let newString = "";
+      for (let i = str.length - 1; i >= 0; i--) {
+        newString += str[i];
+      }
+      return newString;
+    }
+
+    // handle form submission
+    document.getElementById("stringForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // prevent page reload
+
+      const input = document.getElementById("userString").value;
+      const result = reverseString(input);
+
+      // display output
+      document.getElementById("output").innerHTML = 
+        "Original String: " + input + "<br>Reversed String: " + result;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment-9b</title>
+  <script>
+    window.onload = function() {
+      const inputField = document.getElementById("myInput");
+
+      // on focus
+      inputField.addEventListener("focus", function() {
+        inputField.style.backgroundColor = "yellow";
+      });
+
+      // on blur
+      inputField.addEventListener("blur", function() {
+        inputField.style.backgroundColor = "";
+      });
+    }
+  </script>
+</head>
+<body>
+  <h1>Experiment-9b</h1>
+  <p>In this program, we change the background color of the input when it gains focus (onfocus event).</p>
+
+  <h2>Student Information Form</h2>
+  <form id="myForm">
+    <label> Student Name: <input type="text" id="myInput" placeholder="Enter your name"> </label>
+  </form>
+</body>
+</html>

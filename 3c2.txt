@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Number Palindrome Checker</title>
+</head>
+<body>
+  <h2>Experiment 3: Check if a Number is Palindrome</h2>
+
+  <!-- Input Form -->
+  <form id="palindromeForm">
+    <label for="userNumber">Enter a number:</label><br>
+    <input type="number" id="userNumber" required>
+    <button type="submit">Check</button>
+  </form>
+
+  <!-- Output Section -->
+  <p id="output"></p>
+
+  <script>
+    // function to reverse a string
+    function reverse(str) {
+      let rev_str = "";
+      for (let i = str.length - 1; i >= 0; i--) {
+        rev_str += str[i];
+      }
+      return rev_str;
+    }
+
+    // function to check palindrome
+    function is_palindrome(num) {
+      const str = num.toString();       // convert number to string
+      const reverse_str = reverse(str); // reverse string
+      return reverse_str === str;       // compare
+    }
+
+    // handle form submit
+    document.getElementById("palindromeForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // stop reload
+
+      const number = document.getElementById("userNumber").value;
+      const result = is_palindrome(number);
+
+      if (result) {
+        document.getElementById("output").innerHTML =
+          number + " is a Palindrome ✅";
+      } else {
+        document.getElementById("output").innerHTML =
+          number + " is NOT a Palindrome ❌";
+      }
+    });
+  </script>
+</body>
+</html>

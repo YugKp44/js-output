@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Replace Character in String</title>
+</head>
+<body>
+  <h2>Experiment 3b: Replace a Character/Word in a String</h2>
+
+  <!-- Input Form -->
+  <form id="replaceForm">
+    <label for="userText">Enter a string:</label><br>
+    <input type="text" id="userText" required><br><br>
+
+    <label for="oldChar">Character/Word to replace:</label><br>
+    <input type="text" id="oldChar" required><br><br>
+
+    <label for="newChar">Replace with:</label><br>
+    <input type="text" id="newChar" required><br><br>
+
+    <button type="submit">Replace</button>
+  </form>
+
+  <!-- Output Section -->
+  <p id="output"></p>
+
+  <script>
+    document.getElementById("replaceForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // stop page reload
+
+      // get input values
+      const text = document.getElementById("userText").value;
+      const oldChar = document.getElementById("oldChar").value;
+      const newChar = document.getElementById("newChar").value;
+
+      // replace all occurrences using regex
+      const regex = new RegExp(oldChar, "g");
+      const newText = text.replace(regex, newChar);
+
+      // show result
+      document.getElementById("output").innerHTML =
+        "Original Text: " + text + "<br>Modified Text: " + newText;
+    });
+  </script>
+</body>
+</html>

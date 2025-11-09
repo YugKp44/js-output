@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Palindrome Checker</title>
+</head>
+<body>
+  <h2>Experiment 3c: Check if a String is Palindrome</h2>
+
+  <!-- Input Form -->
+  <form id="palindromeForm">
+    <label for="userString">Enter a string:</label><br>
+    <input type="text" id="userString" required>
+    <button type="submit">Check</button>
+  </form>
+
+  <!-- Output Section -->
+  <p id="output"></p>
+
+  <script>
+    // function that checks if str is palindrome
+    function check_palindrome(str) {
+      let j = str.length - 1;
+      for (let i = 0; i < j / 2; i++) {
+        let x = str[i].toLowerCase();   // forward char
+        let y = str[j - i].toLowerCase(); // backward char
+        if (x !== y) {
+          return false; // not palindrome
+        }
+      }
+      return true; // palindrome
+    }
+
+    // handle form submit
+    document.getElementById("palindromeForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // stop reload
+
+      const input = document.getElementById("userString").value;
+      const result = check_palindrome(input);
+
+      if (result) {
+        document.getElementById("output").innerHTML =
+          `"${input}" is a Palindrome ✅`;
+      } else {
+        document.getElementById("output").innerHTML =
+          `"${input}" is NOT a Palindrome ❌`;
+      }
+    });
+  </script>
+</body>
+</html>
